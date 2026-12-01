@@ -65,6 +65,12 @@ public class ScatterGather {
             System.out.println("Process " + rank + " doubled values: [" +
                     localBuffer[0] + ", " + localBuffer[1] + ", " +
                     localBuffer[2] + ", " + localBuffer[3] + "]");
+            
+            MPI.COMM_WORLD.Gather(
+                    localBuffer, 0, UNIT_SIZE, MPI.INT,
+                    finalRecvBuffer, 0, UNIT_SIZE, MPI.INT,
+                    ROOT
+                );
         }
     }
 }
