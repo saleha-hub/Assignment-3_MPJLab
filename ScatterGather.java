@@ -71,6 +71,14 @@ public class ScatterGather {
                     finalRecvBuffer, 0, UNIT_SIZE, MPI.INT,
                     ROOT
                 );
+            
+            if (rank == ROOT) {
+                System.out.print("Root (Rank 0) final gathered dataset: ");
+                for (int val : finalRecvBuffer) {
+                    System.out.print(val + " ");
+                }
+                System.out.println();
+            }
         }
     }
 }
