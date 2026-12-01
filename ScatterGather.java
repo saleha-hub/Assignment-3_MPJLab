@@ -61,6 +61,10 @@ public class ScatterGather {
             for (int i = 0; i < UNIT_SIZE; i++) {
                 localBuffer[i] = localBuffer[i] * 2;
             }
+            
+            System.out.println("Process " + rank + " doubled values: [" +
+                    localBuffer[0] + ", " + localBuffer[1] + ", " +
+                    localBuffer[2] + ", " + localBuffer[3] + "]");
         }
     }
 }
