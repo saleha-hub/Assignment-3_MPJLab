@@ -54,6 +54,9 @@ public class ScatterGather {
                         ROOT
                     );
             }
+            System.out.println("Process " + rank + " received: [" +
+                    localBuffer[0] + ", " + localBuffer[1] + ", " +
+                    localBuffer[2] + ", " + localBuffer[3] + "]");
         }
     }
 }
