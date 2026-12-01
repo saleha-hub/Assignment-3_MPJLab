@@ -21,6 +21,11 @@ public class PingPong {
         final int TAG = 0;
         int[] counter = new int[1];
 
+        if (rank == 0) {
+            counter[0] = 0;
+            System.out.println("Process 0 initialized counter = " + counter[0]);
+        }
+
         MPI.Finalize();
     }
 }
