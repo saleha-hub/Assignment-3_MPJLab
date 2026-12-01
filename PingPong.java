@@ -43,7 +43,12 @@ public class PingPong {
 
                 MPI.COMM_WORLD.Send(counter, 0, 1, MPI.INT, 0, TAG);
                 System.out.println("Process 1 incremented & sent counter = " + counter[0] + " to Process 0");
+
+                if (counter[0] >= LIMIT) {
+                    break;
+                }
             }
+            System.out.println("Threshold (" + LIMIT + ") reached. Process 1 terminating cleanly.");
         }
 
         MPI.Finalize();
