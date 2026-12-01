@@ -19,6 +19,10 @@ public class ScatterGather {
         final int ROOT = 0;
         final int UNIT_SIZE = 4;
         final int TOTAL_SIZE = size * UNIT_SIZE;
+        
+        int[] sendBuffer = null;
+        int[] finalRecvBuffer = null;
+        int[] localBuffer = new int[UNIT_SIZE];
         MPI.Finalize();
     }
 }
