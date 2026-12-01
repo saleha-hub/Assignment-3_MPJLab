@@ -28,6 +28,14 @@ public class ScatterGather {
         if (rank == ROOT) {
             sendBuffer = new int[TOTAL_SIZE];
             finalRecvBuffer = new int[TOTAL_SIZE];
+            
+            if (rank == ROOT) {
+                sendBuffer = new int[TOTAL_SIZE];
+                finalRecvBuffer = new int[TOTAL_SIZE];
+                for (int i = 0; i < TOTAL_SIZE; i++) {
+                    sendBuffer[i] = i + 1;
+                }
+            }
         }
     }
 }
