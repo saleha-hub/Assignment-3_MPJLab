@@ -17,6 +17,10 @@ public class PingPong {
             return;
         }
 
+        final int LIMIT = 10;
+        final int TAG = 0;
+        int[] counter = new int[1];
+
         MPI.Finalize();
     }
 }
