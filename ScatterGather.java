@@ -16,7 +16,9 @@ public class ScatterGather {
             MPI.Finalize();
             return;
         }
-
+        final int ROOT = 0;
+        final int UNIT_SIZE = 4;
+        final int TOTAL_SIZE = size * UNIT_SIZE;
         MPI.Finalize();
     }
 }
