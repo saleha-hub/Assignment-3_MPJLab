@@ -4,6 +4,11 @@ import mpi.*;
 
 public class PingPong {
     public static void main(String[] args) throws Exception {
-        // Entry point for MPI Ping-Pong application
+        MPI.Init(args);
+
+        int rank = MPI.COMM_WORLD.Rank();
+        int size = MPI.COMM_WORLD.Size();
+
+        MPI.Finalize();
     }
 }
