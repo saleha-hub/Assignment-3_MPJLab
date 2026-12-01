@@ -1,0 +1,3 @@
+package mpjlab;
+
+import mpi.*;
