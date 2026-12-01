@@ -24,6 +24,14 @@ public class PingPong {
         if (rank == 0) {
             counter[0] = 0;
             System.out.println("Process 0 initialized counter = " + counter[0]);
+
+            while (counter[0] < LIMIT) {
+                MPI.COMM_WORLD.Send(counter, 0, 1, MPI.INT, 1, TAG);
+                System.out.println("Process 0 sent counter = " + counter[0] + " to Process 1");
+
+                MPI.COMM_WORLD.Recv(counter, 0, 1, MPI.INT, 1, TAG);
+                System.out.println("Process 0 received counter = " + counter[0] + " from Process 1");
+            }
         }
 
         MPI.Finalize();
