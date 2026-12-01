@@ -35,6 +35,19 @@ public class ScatterGather {
                 for (int i = 0; i < TOTAL_SIZE; i++) {
                     sendBuffer[i] = i + 1;
                 }
+                
+                if (rank == ROOT) {
+                    sendBuffer = new int[TOTAL_SIZE];
+                    finalRecvBuffer = new int[TOTAL_SIZE];
+                    for (int i = 0; i < TOTAL_SIZE; i++) {
+                        sendBuffer[i] = i + 1;
+                    }
+                    System.out.print("Root (Rank 0) initial dataset: ");
+                    for (int val : sendBuffer) {
+                        System.out.print(val + " ");
+                    }
+                    System.out.println();
+                }
             }
         }
     }
