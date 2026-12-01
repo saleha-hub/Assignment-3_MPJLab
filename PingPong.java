@@ -32,6 +32,18 @@ public class PingPong {
                 MPI.COMM_WORLD.Recv(counter, 0, 1, MPI.INT, 1, TAG);
                 System.out.println("Process 0 received counter = " + counter[0] + " from Process 1");
             }
+            System.out.println("Threshold (" + LIMIT + ") reached. Process 0 terminating cleanly.");
+
+        } else if (rank == 1) {
+            while (true) {
+                MPI.COMM_WORLD.Recv(counter, 0, 1, MPI.INT, 0, TAG);
+                System.out.println("Process 1 received counter = " + counter[0] + " from Process 0");
+
+                counter[0]++;
+
+                MPI.COMM_WORLD.Send(counter, 0, 1, MPI.INT, 0, TAG);
+                System.out.println("Process 1 incremented & sent counter = " + counter[0] + " to Process 0");
+            }
         }
 
         MPI.Finalize();
